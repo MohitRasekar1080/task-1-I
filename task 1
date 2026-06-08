@@ -1,0 +1,116 @@
+#Required Libraries
+#pip install pandas numpy matplotlib seaborn
+#Complete Python Code
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+# Load Dataset
+df = pd.read_csv("student-mat.csv", sep=';')
+
+# -----------------------------
+# Explore Dataset
+# -----------------------------
+print("First 5 Rows")
+print(df.head())
+
+print("\nDataset Shape:")
+print(df.shape)
+
+print("\nData Types:")
+print(df.dtypes)
+
+print("\nMissing Values:")
+print(df.isnull().sum())
+
+# -----------------------------
+# Remove Duplicates
+# -----------------------------
+before = df.shape[0]
+df = df.drop_duplicates()
+after = df.shape[0]
+
+print(f"\nDuplicates Removed: {before - after}")
+
+# -----------------------------
+# Analysis Questions
+# -----------------------------
+
+# Average Final Grade
+avg_g3 = df["G3"].mean()
+print("\nAverage Final Grade (G3):", round(avg_g3, 2))
+
+# Students Scoring Above 15
+above_15 = len(df[df["G3"] > 15])
+print("Students Scoring Above 15:", above_15)
+
+# Correlation Between Study Time and Grades
+correlation = df["studytime"].corr(df["G3"])
+print("Correlation Between Study Time and G3:", round(correlation, 3))
+
+# Average Score by Gender
+gender_avg = df.groupby("sex")["G3"].mean()
+print("\nAverage Score by Gender:")
+print(gender_avg)
+
+# -----------------------------
+# Visualization 1
+# Histogram of Grades
+# -----------------------------
+plt.figure(figsize=(8,5))
+sns.histplot(df["G3"], bins=10, kde=True)
+plt.title("Distribution of Final Grades")
+plt.xlabel("Final Grade (G3)")
+plt.ylabel("Frequency")
+plt.show()
+
+# -----------------------------
+# Visualization 2
+# Scatter Plot
+# -----------------------------
+plt.figure(figsize=(8,5))
+sns.scatterplot(x="studytime", y="G3", data=df)
+plt.title("Study Time vs Final Grade")
+plt.xlabel("Study Time")
+plt.ylabel("Final Grade")
+plt.show()
+
+# -----------------------------
+# Visualization 3
+# Gender Comparison
+# -----------------------------
+plt.figure(figsize=(6,4))
+gender_avg.plot(kind="bar")
+plt.title("Average Final Grade by Gender")
+plt.xlabel("Gender")
+plt.ylabel("Average G3")
+plt.show()
+
+# -----------------------------
+# Conclusion
+# -----------------------------
+print("\nAnalysis Completed Successfully!")
+
+
+Markdown for Jupyter Notebook
+Introduction
+# Student Performance Analysis
+
+This project analyzes the Student Performance Dataset using Python. The objective is to clean the data, perform exploratory analysis, visualize important trends, and draw conclusions about student performance.
+Data Cleaning
+## Data Cleaning
+
+The dataset was inspected for missing values and duplicate records. Duplicate entries were removed to improve data quality. Dataset shape and data types were also examined.
+Analysis
+## Data Analysis
+
+The following questions were explored:
+
+- What is the average final grade (G3)?
+- How many students scored above 15?
+- Is study time related to academic performance?
+- Which gender performs better on average?
+Conclusion
+## Conclusion
+
+The analysis provides insights into student performance patterns. Study habits and demographic factors were
